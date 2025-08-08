@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>₹1 Crore Retirement Investment Analyzer - Dinesh Kumar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            animation: backgroundShift 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes backgroundShift {
+            0% { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+            25% { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+            50% { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+            75% { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+            100% { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            animation: slideUp 1s ease-out, float 8s ease-in-out infinite;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.8em;
+            font-weight: bold;
+            animation: gradientShift 4s ease-in-out infinite, pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6c5ce7;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+            animation: colorCycle 5s ease-in-out infinite;
+        }
+
+        @keyframes colorCycle {
+            0% { color: #6c5ce7; }
+            20% { color: #fd79a8; }
+            40% { color: #00b894; }
+            60% { color: #e17055; }
+            80% { color: #74b9ff; }
+            100% { color: #6c5ce7; }
+        }
+
+        .input-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            background: linear-gradient(135deg, rgba(116, 235, 213, 0.1), rgba(159, 172, 230, 0.1));
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(116, 235, 213, 0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2d3436;
+            font-size: 1em;
+        }
+
+        input[type="number"], input[type="range"] {
+            width: 100%;
+            padding: 12px;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(45deg, #ffffff, #f8f9fa);
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #00cec9;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 206, 201, 0.3);
+        }
+
+        input[type="range"] {
+            height: 8px;
+            background: linear-gradient(45deg, #74b9ff, #0984e3);
+            border-radius: 5px;
+            padding: 0;
+        }
+
+        .range-value {
+            text-align: center;
+            font-weight: bold;
+            color: #0984e3;
+            margin-top: 5px;
+        }
+
+        .analyze-btn {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            background-size: 200% 200%;
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin: 30px 0;
+            transition: all 0.4s ease;
+            animation: gradientMove 4s ease infinite;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.4);
+        }
+
+        .results-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .chart-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .analysis-results {
+            background: linear-gradient(135deg, rgba(116, 235, 213, 0.15), rgba(159, 172, 230, 0.15));
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(116, 235, 213, 0.3);
+            animation: slideIn 0.8s ease-out 0.2s both;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            border-left: 5px solid #74b9ff;
+            animation: fadeInRight 0.6s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .result-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(116, 185, 255, 0.3);
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, rgba(255, 107, 107, 0.2), rgba(231, 76, 60, 0.2));
+            border-left-color: #e74c3c;
+            font-weight: bold;
+            font-size: 1.1em;
+            animation: highlight 3s ease-in-out infinite;
+        }
+
+        @keyframes highlight {
+            0%, 100% { 
+                background: linear-gradient(45deg, rgba(255, 107, 107, 0.2), rgba(231, 76, 60, 0.2));
+                transform: scale(1);
+            }
+            50% { 
+                background: linear-gradient(45deg, rgba(255, 107, 107, 0.3), rgba(231, 76, 60, 0.3));
+                transform: scale(1.02);
+            }
+        }
+
+        .recommendations {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(67, 233, 123, 0.1), rgba(56, 249, 215, 0.1));
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(67, 233, 123, 0.3);
+            margin-top: 20px;
+        }
+
+        .recommendation-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            border-left: 5px solid #00b894;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .risk-indicator {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .low-risk { background: #00b894; }
+        .medium-risk { background: #fdcb6e; }
+        .high-risk { background: #e74c3c; }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 3px solid rgba(116, 235, 213, 0.3);
+            color: #6c5ce7;
+            animation: footerGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes footerGlow {
+            0%, 100% { 
+                color: #6c5ce7;
+                text-shadow: 0 0 10px rgba(108, 92, 231, 0.5);
+            }
+            50% { 
+                color: #fd79a8;
+                text-shadow: 0 0 20px rgba(253, 121, 168, 0.7);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .results-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>₹1 Crore Retirement Investment Analyzer 💰</h1>
+        <div class="subtitle">
+            Designed by <strong>Dinesh Kumar</strong> | 
+            <a href="https://harshit.org" target="_blank">harshit.org</a>
+        </div>
+
+        <div class="input-section">
+            <div class="form-group">
+                <label for="totalAmount">Total Retirement Amount (₹):</label>
+                <input type="number" id="totalAmount" value="10000000" min="1000000" step="100000">
+            </div>
+            
+            <div class="form-group">
+                <label for="monthlyExpense">Monthly Living Expenses (₹):</label>
+                <input type="number" id="monthlyExpense" value="50000" min="10000" step="5000">
+            </div>
+            
+            <div class="form-group">
+                <label for="age">Current Age:</label>
+                <input type="number" id="age" value="60" min="55" max="80">
+            </div>
+            
+            <div class="form-group">
+                <label for="riskTolerance">Risk Tolerance (1-10): <span id="riskValue">5</span></label>
+                <input type="range" id="riskTolerance" min="1" max="10" value="5" oninput="updateRiskValue()">
+                <div class="range-value" id="riskLabel">Moderate Risk</div>
+            </div>
+        </div>
+
+        <button class="analyze-btn" onclick="analyzeInvestment()">🚀 Analyze Investment Strategy</button>
+
+        <div class="results-container" id="resultsContainer" style="display: none;">
+            <div class="chart-container">
+                <h3>Recommended Investment Allocation</h3>
+                <canvas id="pieChart" width="400" height="400"></canvas>
+            </div>
+
+            <div class="analysis-results">
+                <h3>Financial Analysis</h3>
+                <div class="result-item">
+                    <span>Monthly Income Potential:</span>
+                    <span id="monthlyIncome">₹0</span>
+                </div>
+                <div class="result-item">
+                    <span>Annual Income Potential:</span>
+                    <span id="annualIncome">₹0</span>
+                </div>
+                <div class="result-item">
+                    <span>Income vs Expenses:</span>
+                    <span id="incomeVsExpenses">₹0</span>
+                </div>
+                <div class="result-item highlight">
+                    <span>Surplus/Deficit per Month:</span>
+                    <span id="surplus">₹0</span>
+                </div>
+                <div class="result-item">
+                    <span>Fund Duration (Years):</span>
+                    <span id="duration">0</span>
+                </div>
+            </div>
+
+            <div class="recommendations">
+                <h3>🎯 Strategic Investment Recommendations</h3>
+                <div id="recommendationsList"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Retirement Investment Analyzer by <strong>Dinesh Kumar</strong></p>
+            <p><a href="https://harshit.org" target="_blank">Visit harshit.org</a> for more financial calculators</p>
+        </div>
+    </div>
+
+    <script>
+        function updateRiskValue() {
+            const risk = document.getElementById('riskTolerance').value;
+            document.getElementById('riskValue').textContent = risk;
+            
+            let label;
+            if (risk <= 3) label = "Conservative";
+            else if (risk <= 6) label = "Moderate Risk";
+            else label = "Aggressive Growth";
+            
+            document.getElementById('riskLabel').textContent = label;
+        }
+
+        function formatCurrency(amount) {
+            return '₹' + amount.toLocaleString('en-IN');
+        }
+
+        function analyzeInvestment() {
+            const totalAmount = parseFloat(document.getElementById('totalAmount').value);
+            const monthlyExpense = parseFloat(document.getElementById('monthlyExpense').value);
+            const age = parseFloat(document.getElementById('age').value);
+            const riskTolerance = parseFloat(document.getElementById('riskTolerance').value);
+
+            // Investment allocation based on risk tolerance
+            let allocation;
+            if (riskTolerance <= 3) {
+                // Conservative
+                allocation = {
+                    'Senior Citizen FD': 40,
+                    'Government Bonds': 25,
+                    'Debt Mutual Funds': 20,
+                    'SCSS': 15
+                };
+            } else if (riskTolerance <= 6) {
+                // Moderate
+                allocation = {
+                    'Senior Citizen FD': 30,
+                    'Debt Mutual Funds': 25,
+                    'Balanced Funds': 20,
+                    'SCSS': 15,
+                    'Equity Funds': 10
+                };
+            } else {
+                // Aggressive
+                allocation = {
+                    'Equity Mutual Funds': 35,
+                    'Balanced Funds': 25,
+                    'Debt Mutual Funds': 20,
+                    'Senior Citizen FD': 15,
+                    'SCSS': 5
+                };
+            }
+
+            // Expected returns based on allocation
+            const expectedReturns = {
+                'Senior Citizen FD': 0.075,
+                'Government Bonds': 0.07,
+                'Debt Mutual Funds': 0.08,
+                'Balanced Funds': 0.10,
+                'SCSS': 0.08,
+                'Equity Funds': 0.12,
+                'Equity Mutual Funds': 0.12
+            };
+
+            // Calculate weighted average return
+            let weightedReturn = 0;
+            for (let instrument in allocation) {
+                weightedReturn += (allocation[instrument] / 100) * expectedReturns[instrument];
+            }
+
+            // Calculate potential income
+            const annualIncome = totalAmount * weightedReturn;
+            const monthlyIncome = annualIncome / 12;
+            const surplus = monthlyIncome - monthlyExpense;
+            const duration = surplus > 0 ? 999 : (totalAmount / (monthlyExpense * 12));
+
+            // Update results
+            document.getElementById('monthlyIncome').textContent = formatCurrency(Math.round(monthlyIncome));
+            document.getElementById('annualIncome').textContent = formatCurrency(Math.round(annualIncome));
+            document.getElementById('incomeVsExpenses').textContent = formatCurrency(monthlyExpense);
+            document.getElementById('surplus').textContent = formatCurrency(Math.round(surplus));
+            document.getElementById('duration').textContent = surplus > 0 ? "Sustainable" : Math.round(duration);
+
+            // Create pie chart
+            createPieChart(allocation);
+
+            // Generate recommendations
+            generateRecommendations(allocation, weightedReturn, surplus, riskTolerance);
+
+            // Show results
+            document.getElementById('resultsContainer').style.display = 'grid';
+        }
+
+        function createPieChart(allocation) {
+            const canvas = document.getElementById('pieChart');
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = 150;
+
+            // Colors for different segments
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#fd79a8'];
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            let currentAngle = 0;
+            let colorIndex = 0;
+
+            for (let instrument in allocation) {
+                const sliceAngle = (allocation[instrument] / 100) * 2 * Math.PI;
+                
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, currentAngle, currentAngle + sliceAngle);
+                ctx.closePath();
+                
+                ctx.fillStyle = colors[colorIndex % colors.length];
+                ctx.fill();
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                // Add labels
+                const labelAngle = currentAngle + sliceAngle / 2;
+                const labelX = centerX + Math.cos(labelAngle) * (radius * 0.7);
+                const labelY = centerY + Math.sin(labelAngle) * (radius * 0.7);
+                
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 12px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(`${allocation[instrument]}%`, labelX, labelY);
+                
+                currentAngle += sliceAngle;
+                colorIndex++;
+            }
+
+            // Add legend
+            let legendY = 20;
+            colorIndex = 0;
+            for (let instrument in allocation) {
+                ctx.fillStyle = colors[colorIndex % colors.length];
+                ctx.fillRect(20, legendY, 15, 15);
+                
+                ctx.fillStyle = '#333';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText(`${instrument} (${allocation[instrument]}%)`, 40, legendY + 12);
+                
+                legendY += 25;
+                colorIndex++;
+            }
+        }
+
+        function generateRecommendations(allocation, expectedReturn, surplus, riskTolerance) {
+            const container = document.getElementById('recommendationsList');
+            let recommendations = [];
+
+            // Strategic recommendations based on analysis
+            if (surplus > 0) {
+                recommendations.push({
+                    title: "✅ Excellent Financial Position",
+                    content: `Your investment strategy generates ₹${Math.round(surplus).toLocaleString()} surplus monthly. Consider reinvesting this surplus for compound growth.`,
+                    risk: "low-risk"
+                });
+            } else {
+                recommendations.push({
+                    title: "⚠️ Income Shortfall Alert",
+                    content: `Current strategy falls short by ₹${Math.round(Math.abs(surplus)).toLocaleString()} monthly. Consider reducing expenses or increasing equity allocation.`,
+                    risk: "high-risk"
+                });
+            }
+
+            recommendations.push({
+                title: "💡 Asset Allocation Strategy",
+                content: `Your ${riskTolerance <= 3 ? 'conservative' : riskTolerance <= 6 ? 'balanced' : 'aggressive'} approach expects ${(expectedReturn * 100).toFixed(1)}% annual returns. Rebalance quarterly for optimal performance.`,
+                risk: riskTolerance <= 3 ? "low-risk" : riskTolerance <= 6 ? "medium-risk" : "high-risk"
+            });
+
+            recommendations.push({
+                title: "🏦 Tax Optimization Tips",
+                content: "Senior Citizen FD interest up to ₹50,000 is tax-free under 80TTB. SCSS provides tax deduction under 80C. Plan withdrawals to minimize tax impact.",
+                risk: "low-risk"
+            });
+
+            recommendations.push({
+                title: "📈 Growth Strategy",
+                content: `Consider increasing equity exposure gradually if health permits. SWP (Systematic Withdrawal Plan) from mutual funds can provide regular income with tax efficiency.`,
+                risk: "medium-risk"
+            });
+
+            recommendations.push({
+                title: "🛡️ Risk Management",
+                content: "Maintain 6-12 months of expenses as emergency fund. Consider adequate health insurance coverage. Review and rebalance portfolio annually.",
+                risk: "low-risk"
+            });
+
+            // Generate HTML
+            let html = '';
+            recommendations.forEach((rec, index) => {
+                html += `
+                    <div class="recommendation-card" style="animation-delay: ${index * 0.2}s">
+                        <h4>${rec.title} <span class="risk-indicator ${rec.risk}">${rec.risk.replace('-', ' ').toUpperCase()}</span></h4>
+                        <p>${rec.content}</p>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Initialize with default calculation
+        window.onload = function() {
+            analyzeInvestment();
+        };
+    </script>
+</body>
+</html>
